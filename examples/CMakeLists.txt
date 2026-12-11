@@ -34,6 +34,13 @@ DefineExample(manifold_s2_example)
 DefineExample(manifold_se3_incremental_example)
 DefineExample(saveload_example)
 DefineExample(vector_of_vectors_example)
+# The shard-merge acceptance driver targets the fixed WSL/Linux gate and the
+# Linux/POSIX shard-merge module; guard it so non-Linux example builds stay
+# exactly as upstream. Build it directly with scripts/verify_shard_merge.sh.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+	DefineExample(shard_merge_bench)
+	target_compile_features(shard_merge_bench PRIVATE cxx_std_17)
+endif()
 
 if(EIGEN3_FOUND)
 	DefineExample(matrix_example)

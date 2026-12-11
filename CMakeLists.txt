@@ -206,4 +206,5 @@ install(
 
 install(
   FILES "${nanoflann_SOURCE_DIR}/include/nanoflann.hpp"
+        "${nanoflann_SOURCE_DIR}/include/nanoflann_shard_merge.hpp"
   DESTINATION "${INSTALL_INCLUDE_DIR}" )

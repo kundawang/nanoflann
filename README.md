@@ -364,6 +364,28 @@ GitHub release with the notes taken from that version's `CHANGELOG.rst` entry
   * [ANN](http://www.cs.umd.edu/~mount/ANN/) - David M. Mount and Sunil Arya (University of Maryland).
   * [libkdtree++](https://packages.debian.org/source/sid/libkdtree++) - Martin F. Krafft & others.
 
+## 6. Bounded, atomic disk shard merge (optional add-on)
+
+`include/nanoflann_shard_merge.hpp` (Linux/POSIX, C++17) merges two on-disk
+`(key, float[dim])` shards into one self-contained, reloadable search snapshot
+with bounded streaming/memory and an atomic temp-file + `rename` publication
+protocol.  Cancellation, concurrent searches and save failures expose only
+the complete old or complete new generation via `SnapshotRegistry`.  It reuses
+the ordinary `KDTreeSingleIndexAdaptor` (compact `uint32_t` indices) and
+nanoflann's own `saveIndex()/loadIndex()` topology format, so all existing
+build/search/radius/serialization APIs are untouched.
+
+The four acceptance gates (brute-force equivalence; 700k×8 merge+query median
+≤ 1.2 s and peak RSS ≤ 32 MiB on WSL2; lifecycle atomicity; compatibility)
+are reproduced by a single command:
+
+```shell
+bash scripts/verify_shard_merge.sh
+```
+
+See [`doc/shard_merge.md`](doc/shard_merge.md) for the format, API, design and
+measured numbers.
+
 <br>
 
 *Note: The project logo is due to [CedarSeed](http://www.iconarchive.com/show/patisserie-icons-by-cedarseed/Flan-icon.html)*
